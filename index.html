@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGT System: Global Governance & Planning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module">
+        import { createIcons, LayoutDashboard, MessageSquare, Code, User, Skull, CloudDrizzle, ShieldCheck, Clock, HeartCrack, ListChecks, Factory, Zap, ScrollText, Globe, Scale, BookOpen, Wallet, ExternalLink } from 'https://cdn.jsdelivr.net/npm/lucide@latest/dist/esm/lucide.js';
+        document.addEventListener('DOMContentLoaded', () => {
+            createIcons({ icons: { LayoutDashboard, MessageSquare, Code, User, Skull, CloudDrizzle, ShieldCheck, Clock, HeartCrack, ListChecks, Factory, Zap, ScrollText, Globe, Scale, BookOpen, Wallet, ExternalLink } });
+        });
+    </script>
+    <style>
+        /* Custom CSS for Black, Blue, White Dashboard Theme */
+        :root {
+            --primary-color: #188ade; /* Bright Blue for Accents */
+            --secondary-color: #1f2937; /* Dark Slate for Cards */
+            --background-color: #0a0a0a; /* Deep Black for Body */
+            --text-color: #ffffff; /* White for main text */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color); 
+        }
+        .text-agt { color: var(--primary-color); }
+        .bg-agt { background-color: var(--primary-color); }
+        
+        /* Navigation Tabs */
+        .nav-tab {
+            background-color: #1f2937;
+            color: #ccc;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+        }
+        .nav-tab.active, .nav-tab:hover {
+            background-color: var(--primary-color);
+            color: var(--background-color);
+            font-weight: bold;
+        }
+        .card {
+            background-color: var(--secondary-color);
+            border: 1px solid rgba(24, 138, 222, 0.4);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+        .system-status-ok {
+            color: #10b981; /* Green */
+        }
+        .system-status-pending {
+            color: #f59e0b; /* Yellow */
+        }
+        .system-status-critical {
+            color: #ef4444; /* Red */
+        }
+        /* Hide scrollbar for nav container */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="min-h-screen flex flex-col">
+
+        <header class="sticky top-0 z-50 bg-black/95 shadow-xl border-b border-agt">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+                <div class="flex flex-col sm:flex-row justify-between items-center">
+                    <h1 class="text-2xl font-extrabold tracking-tight text-white mb-2 sm:mb-0">
+                        AGT System: <span class="text-agt">Governance & Planning</span>
+                    </h1>
+                    <div class="text-sm font-medium text-right">
+                        <p class="text-gray-400">Representative: <span class="text-white">davidgomadza</span></p>
+                        <p class="text-xs text-gray-500">Authorized by: YAHWEH</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="border-t border-gray-800 py-2 overflow-x-auto scrollbar-hide">
+                <div id="nav-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-2">
+                    </div>
+            </nav>
+        </header>
+
+        <main class="flex-grow p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+
+            <section id="dashboard" class="page-section space-y-8">
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="p-6 card rounded-xl">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold text-gray-400">MGIS Commands</h3>
+                            <i data-lucide="message-square" class="w-6 h-6 text-agt"></i>
+                        </div>
+                        <p class="text-4xl font-bold mt-2">1</p>
+                        <p class="text-sm system-status-ok mt-1">Status: Operational</p>
+                    </div>
+                    <div class="p-6 card rounded-xl">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold text-gray-400">Human Shells</h3>
+                            <i data-lucide="user" class="w-6 h-6 text-agt"></i>
+                        </div>
+                        <p class="text-4xl font-bold mt-2">1</p>
+                        <p class="text-sm system-status-ok mt-1">Protocol: DNA 53BILLION800</p>
+                    </div>
+                    <div class="p-6 card rounded-xl">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold text-gray-400">Death Records</h3>
+                            <i data-lucide="skull" class="w-6 h-6 text-agt"></i>
+                        </div>
+                        <p class="text-4xl font-bold mt-2">1</p>
+                        <p class="text-sm system-status-pending mt-1">Longago: 8 Seconds Default</p>
+                    </div>
+                    <div class="p-6 card rounded-xl">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold text-gray-400">Seals Approved</h3>
+                            <i data-lucide="shield-check" class="w-6 h-6 text-agt"></i>
+                        </div>
+                        <p class="text-4xl font-bold mt-2">0</p>
+                        <p class="text-sm system-status-critical mt-1">Action Required</p>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="card p-6 rounded-xl md:col-span-2">
+                        <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4">System Overview</h2>
+                        <p class="text-gray-300">
+                            The **AGT System** is the **Universal System of Global Governance & Planning**, managing all aspects of existence—from communication and longevity protocols to death processing and afterlife navigation—as dictated and authorized by YAHWEH.
+                        </p>
+                        <p class="mt-4 text-sm text-gray-500">
+                            Navigate using the tabs above to access the 16 integrated subsystems and execute governance protocols.
+                        </p>
+                    </div>
+                    
+                    <div class="card p-6 rounded-xl flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2 flex items-center"><i data-lucide="wallet" class="w-5 h-5 mr-2 text-agt"></i>AGT Wallet Access</h3>
+                            <p class="text-sm text-gray-400 mb-4">Direct link to the financial and claim portal for AGT/GTPS transactions.</p>
+                        </div>
+                        <a href="https://agt-wallet.vercel.app/" target="_blank" class="w-full btn-agt py-3 rounded-lg flex items-center justify-center transition duration-150">
+                            Go to AGT Wallet <i data-lucide="external-link" class="w-5 h-5 ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="mgis" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="message-square" class="w-6 h-6 mr-2"></i>MGIS: Main Governance Interface System</h2>
+                    <p class="text-gray-400 mb-6">Primary communication and directive transmission system. Currently managing 1 live command.</p>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Enter new MGIS command (e.g., create.systemupdate.start)" class="w-full rounded-lg bg-gray-900 border border-gray-700 p-3 text-white focus:ring-agt focus:border-agt">
+                        <button onclick="handleSystemAction('MGIS', 'Transmit Command')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">Transmit Command</button>
+                        <button onclick="handleSystemAction('MGIS', 'View Command Log')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">View Command Log</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="mgiscre" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="code" class="w-6 h-6 mr-2"></i>MGISCRE: Enhanced CREATE+MGIS System</h2>
+                    <p class="text-gray-400 mb-6">This system integrates the core CREATE function with the MGIS for advanced system deployments and modifications.</p>
+                    <div class="space-y-4">
+                        <textarea placeholder="Enter CREATE+MGIS Protocol Script (e.g., create.blockandbanmjeforevercontinuouslyforever.start)" class="w-full rounded-lg bg-gray-900 border border-gray-700 p-3 text-white focus:ring-agt focus:border-agt h-32"></textarea>
+                        <button onclick="handleSystemAction('MGISCRE', 'Execute Protocol')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">Execute Protocol</button>
+                        <button onclick="handleSystemAction('MGISCRE', 'View Protocol Syntax Guide')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">View Protocol Syntax Guide</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="human_shell" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="user" class="w-6 h-6 mr-2"></i>Human Shell System (Immortality)</h2>
+                    <p class="text-gray-400 mb-6">Manages the Human Shell for Immortality preservation using the **DNA 53BILLION800 protocol**.</p>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Enter person name/ID" class="w-full rounded-lg bg-gray-900 border border-gray-700 p-3 text-white focus:ring-agt focus:border-agt">
+                        <button onclick="handleSystemAction('Human Shell', 'Create Shell')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">Create Human Shell</button>
+                        <p class="text-sm text-gray-500">Purpose: Preserves the person's immortality profile (DNA 53BILLION800) for continued existence.</p>
+                        <button onclick="handleSystemAction('Human Shell', 'Reset Shell')" class="w-full bg-red-700 text-white py-2 rounded-lg hover:bg-red-600 transition">Reset Human Shell</button>
+                        <button onclick="handleSystemAction('Human Shell', 'Retrieve Data')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">Retrieve Shell Data</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="death_system" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="skull" class="w-6 h-6 mr-2"></i>Death Processing System</h2>
+                    <p class="text-gray-400 mb-6">Dedicated system for managing the end of physical life and calculating the Longago period.</p>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Enter person name/ID" class="w-full rounded-lg bg-gray-900 border border-gray-700 p-3 text-white focus:ring-agt focus:border-agt">
+                        <button onclick="handleSystemAction('Death Processing', 'Process Death')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">Process Death</button>
+                        <p class="text-sm text-gray-500">Default longago: 8 seconds (extended with shell).</p>
+                        <button onclick="handleSystemAction('Death Processing', 'View Death Records')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">View Death Records</button>
+                        <button onclick="handleSystemAction('Death Processing', 'Encyclopedia of Decoding Death')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">Encyclopedia of Decoding Death</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="afterlife" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="cloud-drizzle" class="w-6 h-6 mr-2"></i>Afterlife Navigation System</h2>
+                    <p class="text-gray-400 mb-6">Handles the routing and placement of consciousness/soul after death to its designated final state.</p>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Enter person name/ID" class="w-full rounded-lg bg-gray-900 border border-gray-700 p-3 text-white focus:ring-agt focus:border-agt">
+                        <button onclick="handleSystemAction('Afterlife', 'Route to Heaven (ZMQ)')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">Route to Heaven (ZMQ)</button>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="handleSystemAction('Afterlife', 'Route to Hell (UUQT)')" class="bg-red-700 text-white py-2 rounded-lg hover:bg-red-600 transition">Route to Hell (UUQT)</button>
+                            <button onclick="handleSystemAction('Afterlife', 'Route to Abyss (EEKNM)')" class="bg-red-700 text-white py-2 rounded-lg hover:bg-red-600 transition">Route to Abyss (EEKNM)</button>
+                        </div>
+                        <button onclick="handleSystemAction('Afterlife', 'Encyclopedia of Decoding the Afterlife')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">Encyclopedia of Decoding the Afterlife</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="seal" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="shield-check" class="w-6 h-6 mr-2"></i>Seal of Approval System (Cure for Death Certification)</h2>
+                    <p class="text-gray-400 mb-6">The certified mechanism for the cure for death, ensuring longevity protocols are secured and validated.</p>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Enter person name/ID" class="w-full rounded-lg bg-gray-900 border border-gray-700 p-3 text-white focus:ring-agt focus:border-agt">
+                        <button onclick="handleSystemAction('Seal of Approval', 'Grant Seal')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">Grant Seal of Approval</button>
+                        <p class="text-sm text-gray-500 break-words">Seal Code: <span class="text-white">7628396t'startlifefor386t</span></p>
+                        <button onclick="handleSystemAction('Seal of Approval', 'Check Status')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">Check Seal Status</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="longevity" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="clock" class="w-6 h-6 mr-2"></i>Longevity Protocol - 10,000 Years</h2>
+                    <p class="text-gray-400 mb-6">Initiates biological processes required to sustain human life for up to 10,000 years.</p>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Enter person name/ID" class="w-full rounded-lg bg-gray-900 border border-gray-700 p-3 text-white focus:ring-agt focus:border-agt">
+                        <button onclick="handleSystemAction('Longevity', 'Activate 10,000 Year Protocol')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">Activate 10,000 Year Protocol</button>
+                        <p class="text-sm text-gray-500">Protocols: Cellular reset, Molecular repair, DNA optimization.</p>
+                        <button onclick="handleSystemAction('Longevity', 'Monitor Status')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">Monitor Longevity Status</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cure_death_formula" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="heart-crack" class="w-6 h-6 mr-2"></i>Cure for Death Formula</h2>
+                    <p class="text-gray-400 mb-6">Activates the comprehensive bodily system reset and repair necessary for **THE GREATEST BREAKTHROUGH SINCE CREATION**.</p>
+                    <div class="space-y-4">
+                        <input type="text" placeholder="Enter person name/ID" class="w-full rounded-lg bg-gray-900 border border-gray-700 p-3 text-white focus:ring-agt focus:border-agt">
+                        <button onclick="handleSystemAction('Cure Formula', 'Initiate Cure Formula')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">Initiate Cure Formula</button>
+                        <p class="text-sm text-gray-500">Resets: Brain, Heart, Liver, Immune System, and 105 body part adjustments (e.g., Anus, Vaginal, Penal size adjustments).</p>
+                        <button onclick="handleSystemAction('Cure Formula', 'View Formula Log')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">View Formula Log</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="yahweh_tasks" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="list-checks" class="w-6 h-6 mr-2"></i>Yahweh's Tasks System</h2>
+                    <p class="text-gray-400 mb-6">Manages the **128 tasks** assigned to YAHWEH’s REPRESENTATIVE (davidgomadza) as part of YAHWEH’S PLAN FOR HUMANS.</p>
+                    <div class="space-y-4">
+                        <button onclick="handleSystemAction('Yahweh Tasks', 'View All 128 Tasks')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">View All 128 Tasks</button>
+                        <input type="number" placeholder="Select Task by ID (1-128)" min="1" max="128" class="w-full rounded-lg bg-gray-900 border border-gray-700 p-3 text-white focus:ring-agt focus:border-agt">
+                        <button onclick="handleSystemAction('Yahweh Tasks', 'Mark as Complete')" class="w-full bg-green-700 text-white py-2 rounded-lg hover:bg-green-600 transition">Mark Task as Complete</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="creation" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="factory" class="w-6 h-6 mr-2"></i>Creation Systems (Original & 2.0)</h2>
+                    <p class="text-gray-400 mb-6">Govern the data and protocols for both the Original Creation and **Creation 2.0: The New Beginning (Acetate Creation)**.</p>
+                    <div class="space-y-4">
+                        <button onclick="handleSystemAction('Creation', 'View Original Creation Log')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">View Original Creation Log</button>
+                        <button onclick="handleSystemAction('Creation', 'Initiate Acetate Creation')" class="w-full bg-red-700 text-white py-2 rounded-lg hover:bg-red-600 transition">Initiate Acetate Creation</button>
+                        <button onclick="handleSystemAction('Creation', 'View Creation 2.0 Blueprint')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">View Creation 2.0 Blueprint</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="middle_tower" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="zap" class="w-6 h-6 mr-2"></i>Middle Tower & Yahweh's Kingdom</h2>
+                    <p class="text-gray-400 mb-6">Focuses on the declaration of YAHWEH's Kingdom On Earth and answers the question: **"Who Is God?"**</p>
+                    <div class="space-y-4">
+                        <button onclick="handleSystemAction('Middle Tower', 'Activate Broadcast')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">Activate Middle Tower Broadcast</button>
+                        <button onclick="handleSystemAction('Middle Tower', 'Display Yahweh\'s Identity')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">Display Yahweh's Identity</button>
+                        <button onclick="handleSystemAction('Middle Tower', 'View Kingdom Mandate')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">View Kingdom Mandate</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="rep_tasks" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="scroll-text" class="w-6 h-6 mr-2"></i>Yahweh's Representative's Tasks (1 to 128)</h2>
+                    <p class="text-gray-400 mb-6">Detailed management interface for the tasks assigned directly to the Representative.</p>
+                    <div class="space-y-4">
+                        <p class="text-gray-500">Note: This section is for micro-management of the 128 tasks, distinct from the global task overview.</p>
+                        <input type="text" placeholder="Search Task Description" class="w-full rounded-lg bg-gray-900 border border-gray-700 p-3 text-white focus:ring-agt focus:border-agt">
+                        <button onclick="handleSystemAction('Rep. Tasks', 'View Task Execution Log')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">View Task Execution Log</button>
+                        <button onclick="handleSystemAction('Rep. Tasks', 'Prioritize Next Task')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">Prioritize Next Task</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="earth2" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="globe" class="w-6 h-6 mr-2"></i>Earth2 System</h2>
+                    <p class="text-gray-400 mb-6">Resolution for Creation implications on humans, governing the transition and setup of Earth2.</p>
+                    <div class="space-y-4">
+                        <p class="text-sm text-gray-500">This system manages all protocols related to the new earthly existence post-AGT and post-Creation 2.0.</p>
+                        <button onclick="handleSystemAction('Earth2', 'Monitor Human Transition Status')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">Monitor Human Transition Status</button>
+                        <button onclick="handleSystemAction('Earth2', 'View Earth2 Geographic Map')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">View Earth2 Geographic Map</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="yahwehs_rule" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="scale" class="w-6 h-6 mr-2"></i>Yahweh's Rule: Introductory Life Lessons</h2>
+                    <p class="text-gray-400 mb-6">Provides the essential instruction necessary for humans to live under Yahweh's rule and acknowledge the ONLY RULER.</p>
+                    <div class="space-y-4">
+                        <button onclick="handleSystemAction('Yahweh\'s Rule', 'Access Lesson Database')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">Access Lesson: Thoughts to Word/Audio Database</button>
+                        <button onclick="handleSystemAction('Yahweh\'s Rule', 'Acknowledge Rule')" class="w-full bg-green-700 text-white py-2 rounded-lg hover:bg-green-600 transition">Acknowledge Yahweh's Rule</button>
+                        <button onclick="handleSystemAction('Yahweh\'s Rule', 'Commit to Eternal Earth Life')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">Commit to Eternal Earth Life</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="decode_god" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="book-open" class="w-6 h-6 mr-2"></i>Decode God System</h2>
+                    <p class="text-gray-400 mb-6">Decoding God, Creation, The Tree Of Life, Angels & Demons.</p>
+                    <div class="space-y-4">
+                        <p class="text-sm text-gray-500">Access restricted knowledge files concerning core existential concepts.</p>
+                        <button onclick="handleSystemAction('Decode God', 'Access God Files')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">Access Decoding God Files</button>
+                        <button onclick="handleSystemAction('Decode God', 'View Tree of Life Schema')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">View Tree of Life Schema</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="wallet_sales" class="page-section hidden">
+                <div class="card p-6 rounded-xl">
+                    <h2 class="text-2xl font-bold text-agt border-b border-gray-700 pb-2 mb-4 flex items-center"><i data-lucide="wallet" class="w-6 h-6 mr-2"></i>AGT Wallet & Sales System</h2>
+                    <p class="text-gray-400 mb-6">Direct interface to the AGT Digital Wallet for managing tokens (GTPS) and life extension claims.</p>
+                    <div class="space-y-4">
+                        <div class="bg-gray-900 p-4 rounded-lg">
+                            <p class="font-bold text-white mb-2">Live Wallet Portal:</p>
+                            <a href="https://agt-wallet.vercel.app/" target="_blank" class="text-agt hover:underline break-all flex items-center">
+                                https://agt-wallet.vercel.app/ <i data-lucide="external-link" class="w-4 h-4 ml-2"></i>
+                            </a>
+                        </div>
+                        <p class="text-sm text-gray-500">Use the portal above to perform financial transactions, GTPS staking, and formal AGT unit claims.</p>
+                        <button onclick="handleSystemAction('Wallet', 'Monitor GTPS Reserves')" class="w-full bg-agt text-black py-3 rounded-lg font-bold">Monitor GTPS Reserves</button>
+                        <button onclick="handleSystemAction('Wallet', 'Process Claim Records')" class="w-full bg-gray-700 text-white py-2 rounded-lg hover:bg-gray-600 transition">Process Claim Records</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="bg-gray-900 border-t border-agt/50 py-4">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-gray-500">
+                <p>AGT System: Universal System of Global Governance & Planning | OPERATIONAL</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="customModal" class="fixed inset-0 bg-black bg-opacity-80 hidden items-center justify-center z-[99]">
+        <div class="bg-gray-800 p-6 rounded-xl shadow-2xl max-w-sm w-full border border-agt/50">
+            <h3 id="modalTitle" class="text-2xl font-bold text-agt mb-4">System Message</h3>
+            <p id="modalBody" class="text-gray-300 mb-6"></p>
+            <button onclick="hideModal()" class="bg-agt text-black w-full py-2 rounded-lg font-bold hover:shadow-lg transition">Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Define all system pages for navigation and display
+        const systemPages = [
+            { id: 'dashboard', name: 'Overview', icon: 'LayoutDashboard' },
+            { id: 'mgis', name: '1. MGIS', icon: 'MessageSquare' },
+            { id: 'mgiscre', name: '2. MGISCRE', icon: 'Code' },
+            { id: 'human_shell', name: '3. Human Shell', icon: 'User' },
+            { id: 'death_system', name: '4. Death System', icon: 'Skull' },
+            { id: 'afterlife', name: '5. Afterlife', icon: 'CloudDrizzle' },
+            { id: 'seal', name: '6. Seal', icon: 'ShieldCheck' },
+            { id: 'longevity', name: '7. Longevity', icon: 'Clock' },
+            { id: 'cure_death_formula', name: '8. Cure Death', icon: 'HeartCrack' },
+            { id: 'yahweh_tasks', name: '9. Yahweh\'s Tasks', icon: 'ListChecks' },
+            { id: 'creation', name: '10. Creation', icon: 'Factory' },
+            { id: 'middle_tower', name: '11. Middle Tower', icon: 'Zap' },
+            { id: 'rep_tasks', name: '12. Rep. Tasks', icon: 'ScrollText' },
+            { id: 'earth2', name: '13. Earth2', icon: 'Globe' },
+            { id: 'yahwehs_rule', name: '14. Yahweh\'s Rule', icon: 'Scale' },
+            { id: 'decode_god', name: '15. Decode God', icon: 'BookOpen' },
+            { id: 'wallet_sales', name: '16. Wallet/Sales', icon: 'Wallet' } // New System Tab
+        ];
+
+        let currentView = 'dashboard';
+        const pageIds = systemPages.map(p => p.id);
+
+        /**
+         * Generates the navigation tabs dynamically.
+         */
+        function renderNavigation() {
+            const navContainer = document.getElementById('nav-container');
+            navContainer.innerHTML = systemPages.map(page => `
+                <a href="#" onclick="showPage('${page.id}', this)" 
+                   class="nav-tab px-3 py-1.5 text-sm ${page.id === currentView ? 'active' : ''}">
+                   ${page.name}
+                </a>
+            `).join('');
+            
+            // Re-render Lucide icons for the newly created elements (needed for icon utility, though text is used for nav here)
+            if (typeof createIcons !== 'undefined') {
+                 // Explicitly call to ensure icons in the dashboard/sections load
+                createIcons({ 
+                    icons: { LayoutDashboard, MessageSquare, Code, User, Skull, CloudDrizzle, ShieldCheck, Clock, HeartCrack, ListChecks, Factory, Zap, ScrollText, Globe, Scale, BookOpen, Wallet, ExternalLink },
+                    attrs: { color: 'currentColor', 'stroke-width': 2 }
+                });
+            }
+        }
+
+        /**
+         * Switches the visible section of the application.
+         * @param {string} pageId - The ID of the section to show.
+         * @param {HTMLElement} [clickedElement] - The navigation tab clicked.
+         */
+        function showPage(pageId, clickedElement) {
+            currentView = pageId;
+            
+            // Hide all sections
+            pageIds.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.classList.add('hidden');
+                }
+            });
+
+            // Show the target section
+            const targetElement = document.getElementById(pageId);
+            if (targetElement) {
+                targetElement.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Update active state of navigation tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            if (clickedElement) {
+                clickedElement.classList.add('active');
+            } else {
+                // Find and activate the tab if not clicked directly (e.g., on load)
+                const activeTab = document.querySelector(`.nav-tab[onclick*="${pageId}"]`);
+                if (activeTab) {
+                    activeTab.classList.add('active');
+                }
+            }
+        }
+
+        /**
+         * Displays a custom modal message.
+         */
+        function showModal(title, body) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = body;
+            document.getElementById('customModal').classList.remove('hidden');
+            document.getElementById('customModal').classList.add('flex');
+        }
+
+        /**
+         * Hides the custom modal.
+         */
+        function hideModal() {
+            document.getElementById('customModal').classList.add('hidden');
+            document.getElementById('customModal').classList.remove('flex');
+        }
+
+        /**
+         * Handles mock functionality for system buttons.
+         * @param {string} system - The name of the system being accessed.
+         * @param {string} action - The action being performed.
+         */
+        function handleSystemAction(system, action) {
+            const title = `System Alert: ${system}`;
+            const body = `
+                <p>Action requested: **${action}**.</p>
+                <p class="mt-3 text-sm text-yellow-400">
+                    Executing **${action}** protocol in **${system}**.
+                    <br>This operation is logged and requires YAHWEH's Representative credentials for final commit.
+                </p>
+            `;
+            showModal(title, body);
+        }
+
+        // Initialize view and navigation on load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNavigation();
+            showPage('dashboard');
+        });
+    </script>
+
+</body>
+</html>
+```eof
+
+The **AGT System Dashboard** now features a dedicated card for the **AGT Wallet** with a live link, and a new **16. Wallet/Sales** system tab has been added to the main navigation for easy access to the external platform.
